@@ -1,0 +1,89 @@
+{
+  "models": {
+    "q4": [
+      "qwen34",
+      36,
+      252
+    ],
+    "m7": [
+      "m7",
+      32,
+      224
+    ],
+    "q8": [
+      "qwen38base",
+      36,
+      252
+    ],
+    "g12": [
+      "gemma412",
+      48,
+      328
+    ],
+    "q14": [
+      "qwen314base",
+      40,
+      280
+    ]
+  },
+  "seeds": [
+    21,
+    22,
+    23
+  ],
+  "bits": [
+    3,
+    4
+  ],
+  "methods": [
+    "gptq",
+    "iterative",
+    "joint_shared"
+  ],
+  "gptqmodel": "7.15.0",
+  "group": 128,
+  "damp": 0.05,
+  "sym": true,
+  "act_group_aware": true,
+  "calibration": [
+    128,
+    2048
+  ],
+  "test": [
+    64,
+    512
+  ],
+  "attempt_cap": null,
+  "max_passes": null,
+  "capture": "Dense FP32 replay, one FP64 Gram G=X'X/n per unique input per block, n=262144. The three methods and two widths share the identical activations. TF32 off.",
+  "gptq": "Generate one packed GPTQModel GPTQ state per projection and width. Verify the shared codes, FP16 scales, groups and fixed zero points on every proposal path.",
+  "iterative": "Uncapped signed scales. First fit counts as attempt one. Stop each row on the first non-improving FP16-stored proposal under raw calibration MSE. Use the native GPTQModel fixed-grid CUDA block update. Stop when no rows remain.",
+  "joint_shared": "Use the native OneCompression outer stopping test. After a full pass, stop when fewer than 10% of all rows improved their mean squared objective by more than 1e-12. Only add logging. Retain both initial candidates, paper regularization, adaptive retry and FP16 storage. Count each solve separately.",
+  "lambda": {
+    "3": {
+      "q": 0.01,
+      "k": 0.01,
+      "v": 0.01,
+      "o": 0,
+      "gate": 0.01,
+      "up": 0.01,
+      "down": 0
+    },
+    "4": {
+      "q": 0,
+      "k": 0,
+      "v": 0.01,
+      "o": 0,
+      "gate": 0.01,
+      "up": 0.01,
+      "down": 0
+    }
+  },
+  "eta": 0.5,
+  "retry_ratio": 0.2,
+  "retry_regularization": 0.01,
+  "scoring": "Packed GPTQ v2 decode, FP16 projection inputs, weights and outputs. FP32 loss with an independent FP64 CPU check. Fixed WikiText-2 test windows. Exponentiate pooled per-window NLL, average seeds within window for paired bootstrap.",
+  "timing": "Synchronized solver wall seconds, with per-method incremental and standalone totals. Initial GPTQ charged once to each method. Exclude input collection, disk, independent audit and evaluation. Preserve peak PyTorch allocation and recording of retry costs.",
+  "onecompression": "b2c4bcf46eda847280258b30c3dcf95189da7e7c",
+  "accounting": "Report final JointQ passes per projection and all retry costs. Report Iterative-GPTQ attempts per output row including the last rejection. Both times include the shared initial GPTQ once. No caps or timeout labels count as natural stops."
+}

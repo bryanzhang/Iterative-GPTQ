@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "iterative-gptq"
+version = "0.1.0"
+description = "Row-wise GPTQ refinement with signed group scales"
+authors = [{name = "Junhao Zhang"}]
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = ["gptqmodel==7.15.0", "numpy>=2", "torch>=2.15", "transformers==5.27.1"]
+
+[project.optional-dependencies]
+benchmark = ["huggingface-hub", "pyarrow>=21", "safetensors", "scipy", "tqdm"]
+
+[project.urls]
+Repository = "https://github.com/bryanzhang/Iterative-GPTQ"
+
+[tool.setuptools]
+packages = ["iterative_gptq"]
+
+[tool.ruff]
+line-length = 100

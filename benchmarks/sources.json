@@ -1,0 +1,249 @@
+{
+  "c4": {
+    "repo": "allenai/c4",
+    "revision": "1588ec454efa1a09f29cd18ddd04fe05fc8653a2",
+    "dataset": true,
+    "files": {
+      "en/c4-train.00000-of-01024.json.gz": {
+        "size": 319308785,
+        "sha256": "8ef8d75b0e045dec4aa5123a671b4564466b0707086a7ed1ba8721626dfffbc9"
+      }
+    }
+  },
+  "wiki": {
+    "repo": "Salesforce/wikitext",
+    "revision": "b08601e04326c79dfdd32d625aee71d232d685c3",
+    "files": {
+      "wikitext-2-raw-v1/test-00000-of-00001.parquet": {
+        "size": 732610,
+        "sha256": "5f1bea067869d04849c0f975a2b29c4ff47d867f484f5010ea5e861eab246d91"
+      }
+    }
+  },
+  "q4": {
+    "repo": "Qwen/Qwen3-4B",
+    "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+    "files": {
+      "LICENSE": {
+        "size": 11343,
+        "blob": "6634c8cc3133b3848ec74b9f275acaaa1ea618ab"
+      },
+      "config.json": {
+        "size": 726,
+        "blob": "e49eccdc32f36da9c09cfa0e737084f9e0105e5e"
+      },
+      "merges.txt": {
+        "size": 1671853,
+        "blob": "31349551d90c7606f325fe0f11bbb8bd5fa0d7c7"
+      },
+      "model-00001-of-00003.safetensors": {
+        "size": 3957900840,
+        "sha256": "328a91d3122359d5547f9d79521205bc0a46e1f79a792dfe650e99fc2d651223"
+      },
+      "model-00002-of-00003.safetensors": {
+        "size": 3987450520,
+        "sha256": "6cd087b316306a68c562436b5492edbcf6e16c6dba3a1308279caa5a58e21ca5"
+      },
+      "model-00003-of-00003.safetensors": {
+        "size": 99630640,
+        "sha256": "e4bf436957184f4eeb86a80e9db394503f1f56446b2e6b7edeac5b81470f4ca1"
+      },
+      "model.safetensors.index.json": {
+        "size": 32819,
+        "blob": "95c0a0059df040d75dc6c396b174382cf61d2f91"
+      },
+      "tokenizer.json": {
+        "size": 11422654,
+        "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4"
+      },
+      "tokenizer_config.json": {
+        "size": 9732,
+        "blob": "417d038a63fa3de29cfde265caedae14d1a58d92"
+      },
+      "vocab.json": {
+        "size": 2776833,
+        "blob": "4783fe10ac3adce15ac8f358ef5462739852c569"
+      }
+    }
+  },
+  "m7": {
+    "repo": "mistralai/Mistral-7B-v0.3",
+    "revision": "caa1feb0e54d415e2df31207e5f4e273e33509b1",
+    "files": {
+      "config.json": {
+        "size": 601,
+        "blob": "9f913dc05d66cfb23c16e3c93b3cc4899813dfa6"
+      },
+      "generation_config.json": {
+        "size": 116,
+        "blob": "b6bea2642bc3fe80f392111d52af91d1563a8de2"
+      },
+      "model-00001-of-00003.safetensors": {
+        "size": 4949453792,
+        "sha256": "2d7de8eb9bd554cccc999649fd5a3a28a44d09042879d6c1cedd13f59c86f7a8"
+      },
+      "model-00002-of-00003.safetensors": {
+        "size": 4999819336,
+        "sha256": "79a5f871a0fbb7919f263d78caff0d4d3b7a1d444552db3011ada70f48fd5ee4"
+      },
+      "model-00003-of-00003.safetensors": {
+        "size": 4546807800,
+        "sha256": "ba7ae59358f726f5f5bc5264fd8a3aec907f42e6009d7b22454007d18723616a"
+      },
+      "model.safetensors.index.json": {
+        "size": 23950,
+        "blob": "050e5515d49376fc01e4837d031902c63af98111"
+      },
+      "special_tokens_map.json": {
+        "size": 414,
+        "blob": "451134b2ddc2e78555d1e857518c54b4bdc2e87d"
+      },
+      "tokenizer.json": {
+        "size": 1961548,
+        "blob": "8d7d23136b474a3df1182ed829db19984e295ee7"
+      },
+      "tokenizer.model": {
+        "size": 587404,
+        "sha256": "37f00374dea48658ee8f5d0f21895b9bc55cb0103939607c8185bfd1c6ca1f89"
+      },
+      "tokenizer_config.json": {
+        "size": 136697,
+        "blob": "07992b5eb9617dbdf13bb69b825c45e0da5fddb2"
+      }
+    }
+  },
+  "q8": {
+    "repo": "Qwen/Qwen3-8B-Base",
+    "revision": "49e3418fbbbca6ecbdf9608b4d22e5a407081db4",
+    "files": {
+      "config.json": {
+        "size": 729,
+        "blob": "c5c5b1c67be484bcdb225c060f942736988c3c66"
+      },
+      "merges.txt": {
+        "size": 1671853,
+        "blob": "31349551d90c7606f325fe0f11bbb8bd5fa0d7c7"
+      },
+      "model-00001-of-00005.safetensors": {
+        "size": 3996250744,
+        "sha256": "9983f1b9ef2f60e7c3730d9bc11ada914e6ec630639b5b020a89bd158cd0446b"
+      },
+      "model-00002-of-00005.safetensors": {
+        "size": 3993160032,
+        "sha256": "9aa12339835bf7a093d3d0b0a0d2d77f8538301cfc7f8e7ec7a585858ebf7a1f"
+      },
+      "model-00003-of-00005.safetensors": {
+        "size": 3959604768,
+        "sha256": "c7dd5a191c8da555def0714550375b3c0117751add408fcdda0c2a79ac0186bc"
+      },
+      "model-00004-of-00005.safetensors": {
+        "size": 3187841392,
+        "sha256": "ad8b708792105133e03fe19e2d56c89c709f677f01285f8b3ede8947d59fd9fe"
+      },
+      "model-00005-of-00005.safetensors": {
+        "size": 1244659840,
+        "sha256": "fbf24915d47ea030bb68ab0b9488f4515a907185baa6dc26837c9c3f2326a550"
+      },
+      "model.safetensors.index.json": {
+        "size": 32878,
+        "blob": "041fe9a0d3ab9c8895f264e7a3a60aa563398d7c"
+      },
+      "tokenizer.json": {
+        "size": 7031645,
+        "blob": "443909a61d429dff23010e5bddd28ff530edda00"
+      },
+      "tokenizer_config.json": {
+        "size": 9678,
+        "blob": "6a3829ee9491f36113e64df37573be81df0366f5"
+      },
+      "vocab.json": {
+        "size": 2776833,
+        "blob": "4783fe10ac3adce15ac8f358ef5462739852c569"
+      }
+    }
+  },
+  "g12": {
+    "repo": "google/gemma-4-12B",
+    "revision": "1a2c7729392586f5ecddae8807ee2ef741eabb9a",
+    "files": {
+      "config.json": {
+        "size": 4383,
+        "blob": "6d3994fd0b98fd5eaaaadbf918bd826d778ce5ea"
+      },
+      "model.safetensors": {
+        "size": 23919549408,
+        "sha256": "fe054ae05ff7f44318fd8ae90d58992531455c7ed31356704088f0f2d8c8009a"
+      },
+      "tokenizer.json": {
+        "size": 32157657,
+        "sha256": "42cacba08980fc39bfe2c73cb8c4486b9d00f2f2671072c6cb9c45ee2c5cfaae"
+      },
+      "tokenizer_config.json": {
+        "size": 888,
+        "blob": "0a3fe0009f6816c5c615c6102eea6599680c1523"
+      }
+    }
+  },
+  "q14": {
+    "repo": "Qwen/Qwen3-14B-Base",
+    "revision": "0b0bd3732e2c374d483664439ea334928b65f304",
+    "files": {
+      "config.json": {
+        "size": 729,
+        "blob": "bba799e5c9f703d77eb257490fa31b74efee9e23"
+      },
+      "merges.txt": {
+        "size": 1671853,
+        "blob": "31349551d90c7606f325fe0f11bbb8bd5fa0d7c7"
+      },
+      "model-00001-of-00008.safetensors": {
+        "size": 3841788544,
+        "sha256": "fd1c6d2cf56f0a67d4d1491e8fee36cc6e5bfd6a114ab4e61667a63763662b3a"
+      },
+      "model-00002-of-00008.safetensors": {
+        "size": 3963750816,
+        "sha256": "92dbde5d38ecb4fb25b405d1c4d46907481317be6646e8492a22463b48fd09a5"
+      },
+      "model-00003-of-00008.safetensors": {
+        "size": 3963750880,
+        "sha256": "60945918edc6fb2eca950ca2d6d350020f31b805d02b7cac53cd1fac96c1a804"
+      },
+      "model-00004-of-00008.safetensors": {
+        "size": 3963750880,
+        "sha256": "dc3757a85266e177e57719b334052137d881f4d5a586a4a239c5844c00f9fbb5"
+      },
+      "model-00005-of-00008.safetensors": {
+        "size": 3963750880,
+        "sha256": "10d1be9a383fd3371f00916d26484a263c08649bfc59ba94a7afe78ae86285ce"
+      },
+      "model-00006-of-00008.safetensors": {
+        "size": 3963750880,
+        "sha256": "c046e2c218ad550b8a535ce001b258913c5d956e243d01c2a67acc8c4bca8294"
+      },
+      "model-00007-of-00008.safetensors": {
+        "size": 3963750880,
+        "sha256": "27a80e8c324120762187ae76b8cb4983e332b6843645d79137cefe964b19ed2a"
+      },
+      "model-00008-of-00008.safetensors": {
+        "size": 1912371880,
+        "sha256": "73bcc7f129c1884540a8ea079cd5e8b3ec07f4cd66bf1b5a71d3d2c276af160f"
+      },
+      "model.safetensors.index.json": {
+        "size": 36514,
+        "blob": "b0067da7dcde84429e9cd7b8bc3e29be1ee3379c"
+      },
+      "tokenizer.json": {
+        "size": 7031645,
+        "blob": "443909a61d429dff23010e5bddd28ff530edda00"
+      },
+      "tokenizer_config.json": {
+        "size": 9678,
+        "blob": "6a3829ee9491f36113e64df37573be81df0366f5"
+      },
+      "vocab.json": {
+        "size": 2776833,
+        "blob": "4783fe10ac3adce15ac8f358ef5462739852c569"
+      }
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "commit": "b2c4bcf46eda847280258b30c3dcf95189da7e7c",
+  "files": {
+    "LICENSE": "7d495e57da02906c99256ff55ffd1d3083734f1c90b93e9f184e7a705b03f8ab",
+    "__init__.py": "c63b7bb02a86cc23571ac731eb5c5f70c592c7b112f210874e29ca9837778318",
+    "__version__.py": "8a7db116f7910d4a3bd36864f47e7afc305b86a52385aa7b5680e72126547745",
+    "clip.py": "a9eb4aefe63c1a435fc151aded06a4de448467d3b8330bb0785915824980f2f9",
+    "error_propagation/__init__.py": "22f0e2dacafbb7d333d38ada5981fa6e0b5cb564a67cb56791e55065c402b233",
+    "error_propagation/local_search_advanced.py": "aaa25f7395d3fab386ef1d3493036ab3f047b71b8c246514a1ae63a8b9287a66",
+    "error_propagation/quantize_advanced.py": "ada18bc9976764fa756b0867d3c31f52954fa318e054fad466563ff19e42adbf",
+    "error_propagation/quantizer_advanced.py": "e857de2d48a5ff9b0539fb70d16300ca2719883e5722b2677dea075c28c1fed1",
+    "group_swap.py": "74565e0d376bce94a55002cd626340aad84d95dfca4592a7566c5f50038dcba3",
+    "local_search.py": "868a8fd7f78afef25891823b579cb5d58a1e94e2e84bce722da4255540961286",
+    "quantize.py": "89923e25cbcec24bb04374a8d7c1c9af4450d837df47459c2b72a0b78b8bec1a",
+    "quantize_multi_gpu.py": "58c7a90fb3b8cbd991afde6502e49d42235d179361393f8104e3be23bd8522e2",
+    "quantizer.py": "b6a72b5e6d62be34ca2923d58be98a3c188da2f731a73b3bff92eb91f5b976fd",
+    "solution.py": "644d5205a53c18c381325e8da9eb850ba2e8b3698eedeaa70974e18cd1b4dd78"
+  }
+}
