@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "If you use the implementation, please cite this software."
+message: "If you use Iterative-GPTQ, please cite the preprint and identify the software version you used."
 title: "Iterative-GPTQ: Alternating Refinement of Integer Codes and Group Scales for Large Language Model Quantization"
 authors:
   - family-names: Zhang
@@ -7,3 +7,17 @@ authors:
 version: "0.1.0"
 license: Apache-2.0
 repository-code: "https://github.com/bryanzhang/Iterative-GPTQ"
+preferred-citation:
+  type: article
+  status: preprint
+  title: "Iterative-GPTQ: Alternating Refinement of Integer Codes and Group Scales for Large Language Model Quantization"
+  authors:
+    - family-names: Zhang
+      given-names: Junhao
+  publisher:
+    name: Zenodo
+  year: 2026
+  date-published: "2026-12-29"
+  version: "1"
+  doi: "10.5281/zenodo.25743846"
+  url: "https://doi.org/10.5281/zenodo.25743846"

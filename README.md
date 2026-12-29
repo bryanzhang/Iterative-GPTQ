@@ -4,6 +4,8 @@
 
 Junhao Zhang · Independent Researcher
 
+[Latest preprint](https://doi.org/10.5281/zenodo.25743845) · [Version 1 on Zenodo](https://doi.org/10.5281/zenodo.25743846) · 29 December 2026
+
 Iterative-GPTQ starts from a packed GPTQModel solution. It refits all scales of an output row together, then asks GPTQ to propose a new row of integer codes on the current grids. Each row keeps a proposal only when its calibration MSE falls after the scales have been stored in FP16. The first rejection stops that row.
 
 - [Run a small projection](#try-it-on-cpu) without downloading weights.
@@ -83,4 +85,4 @@ A single GPTQ pass was fastest. The solver numbers exclude calibration capture a
 
 ## Citation and license
 
-Use [CITATION.cff](CITATION.cff) to cite the software. The original code is available under [Apache-2.0](LICENSE). [GPTQ](https://github.com/IST-DASLab/gptq), [GPTQModel](https://github.com/ModelCloud/GPTQModel) and [OneCompression](https://github.com/FujitsuResearch/OneCompression) are credited separately. Their terms and the terms of each checkpoint and dataset continue to apply. The repository contains no model weights or corpus text.
+Use [CITATION.cff](CITATION.cff) for the paper citation and software version. The original code is available under [Apache-2.0](LICENSE). The preprint has its own rights statement on Zenodo. [GPTQ](https://github.com/IST-DASLab/gptq), [GPTQModel](https://github.com/ModelCloud/GPTQModel) and [OneCompression](https://github.com/FujitsuResearch/OneCompression) are credited separately. Their terms and the terms of each checkpoint and dataset continue to apply. The repository contains no model weights or corpus text.
