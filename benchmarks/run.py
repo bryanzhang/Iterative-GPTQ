@@ -163,6 +163,8 @@ def run_seed(stream, tag, seed):
     layers = SPEC["models"][tag][1]
     cfgs = {b: config("cuda", b) for b in bits}
     ids, test = stream.tokens("test")
+    # Gemma gets BOS as evaluation context only. Keep the original text targets.
+    prefix = 1 if tag == "g12" else 0
     cal, token = stream.tokens(f"c4_{seed}")
     env = dict(
         tag=tag,
@@ -205,7 +207,8 @@ def run_seed(stream, tag, seed):
                 )
     if not states:
         states["dense"] = stream.embeddings(cal)
-        x = stream.embeddings(ids).half()
+        eval_ids = torch.nn.functional.pad(ids, (prefix, 0), value=2) if prefix else ids
+        x = stream.embeddings(eval_ids).half()
         for b in bits:
             for a in ARMS:
                 states[f"w{b}_{a}"] = x.clone()
@@ -239,8 +242,9 @@ def run_seed(stream, tag, seed):
         scores[str(b)] = {}
         for a in ARMS:
             key = f"w{b}_{a}"
+            hidden = states[key][:, prefix:]
             scores[str(b)][a] = score_hidden(
-                stream, states[key], ids, test, torch.float16, key, "test", time.monotonic()
+                stream, hidden, ids, test, torch.float16, key, "test", time.monotonic()
             )
     write(results, dict(environment=env, progress_sha256=sha(progress), scores=scores))
     audit(tag, seed)

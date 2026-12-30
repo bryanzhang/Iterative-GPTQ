@@ -4,7 +4,7 @@
 
 Junhao Zhang · Independent Researcher
 
-[Latest preprint](https://doi.org/10.5281/zenodo.25743845) · [Version 1 on Zenodo](https://doi.org/10.5281/zenodo.25743846) · 29 December 2026
+[Preprint v2](https://doi.org/10.5281/zenodo.25787923) · 30 December 2026 · [Latest version](https://doi.org/10.5281/zenodo.25743845)
 
 Iterative-GPTQ starts from a packed GPTQModel solution. It refits all scales of an output row together, then asks GPTQ to propose a new row of integer codes on the current grids. Each row keeps a proposal only when its calibration MSE falls after the scales have been stored in FP16. The first rejection stops that row.
 
@@ -56,6 +56,8 @@ The implementation uses FP64 and a bounded fallback, rounds to FP16, then compar
 
 ## Check the recorded results
 
+**Version 2** adds four zero-shot tasks and examines solver time across model sizes. We re-scored Gemma 4 12B with a beginning-of-sequence token (BOS) before each independent input. The quantized weights, calibration inputs and 32,704 WikiText-2 targets are unchanged. For the previous scoring protocol, see [preprint v1](https://doi.org/10.5281/zenodo.25743846) and its [code and results](https://github.com/bryanzhang/Iterative-GPTQ/tree/d01e28189095a3fd1bd73e6d50e6c66887279d0d).
+
 ```bash
 python -m pip install numpy
 python results/summarize.py
@@ -69,19 +71,30 @@ These commands recompute perplexity from [per-window losses](results/measurement
 | Qwen3-4B | 19.7114 | 23.5020 | **21.6751** | 22.3072 | 19.9906 | **19.4279** | 19.8195 |
 | Mistral-7B-v0.3 | 7.5462 | 9.5190 | **8.9537** | 9.4321 | 7.8498 | **7.8223** | 7.8462 |
 | Qwen3-8B-Base | 9.5771 | 12.2192 | **11.2938** | 11.7565 | 10.1121 | **9.9801** | 10.0639 |
-| Gemma-4-12B | 17.8697 | 29.1703 | **23.6770** | 25.7146 | 19.5597 | **18.9108** | 19.1987 |
+| Gemma-4-12B | 9.1642 | 12.9072 | **11.4514** | 12.1255 | 9.8533 | **9.7051** | 9.7860 |
 | Qwen3-14B-Base | 8.6510 | 10.9358 | **10.1886** | 10.2916 | 9.0141 | **8.9564** | 8.9632 |
 
 Within each model we average log losses before exponentiating. Across models we take the geometric mean of paired ratios. JointQ receives both the shared GPTQ candidate and Clip-Optimize, with regularization and adaptive retry.
 
 | Comparison | PPL change | Calibration MSE change | Solver time ratio | Lower PPL by seed |
 |---|---:|---:|---:|---:|
-| W3 vs GPTQ | −9.52% | −28.44% | 22.95× | 15/15 |
-| W3 vs JointQ | −4.18% | −8.87% | 0.26× | 15/15 |
-| W4 vs GPTQ | −1.69% | −13.08% | 17.71× | 13/15 |
-| W4 vs JointQ | −0.94% | +2.27% | 0.22× | 12/15 |
+| W3 vs GPTQ | −7.90% | −28.44% | 22.95× | 15/15 |
+| W3 vs JointQ | −3.69% | −8.87% | 0.26× | 15/15 |
+| W4 vs GPTQ | −1.33% | −13.08% | 17.71× | 13/15 |
+| W4 vs JointQ | −0.81% | +2.27% | 0.22× | 11/15 |
 
 A single GPTQ pass was fastest. The solver numbers exclude calibration capture and evaluation. The W4 gap against JointQ on Qwen3-14B-Base is small, and its paired interval includes zero. The small Qwen3-4B W4 gain against BF16 applies to this sample of windows. The BF16 control for that model ran on Apple MPS, while the quantized runs used CUDA. All quantized measurements use decoded FP16 projections. Packed inference latency and kernel accuracy remain unmeasured.
+
+## Zero-shot accuracy
+
+The [v2 preprint](https://zenodo.org/records/25787923) reports 6,653 questions across PIQA, ARC-Easy, ARC-Challenge and WinoGrande. We give each task and each of the five models equal weight and average over three calibration seeds.
+
+| Weights | GPTQ | Iterative-GPTQ | JointQ |
+|---|---:|---:|---:|
+| W3 | 62.44% | 66.90% | 66.49% |
+| W4 | 70.93% | 70.93% | 70.99% |
+
+At W3, the mean gains computed before rounding are 4.47 percentage points over GPTQ and 0.41 points over JointQ. Mistral is the exception against JointQ, with a 2.40-point drop despite lower perplexity. At W4, the mean differences are below 0.06 points. Section 6 reports paired intervals, and Appendix C gives task-level scores.
 
 ## Citation and license
 

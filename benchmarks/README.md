@@ -34,6 +34,12 @@ The first preparation command is an optional low-cost check. The second adds the
 - [JointQ](joint.py) reads the author core and license from OneCompression commit [b2c4bcf](https://github.com/FujitsuResearch/OneCompression/tree/b2c4bcf46eda847280258b30c3dcf95189da7e7c). It checks the [original digests](onecompression.json) and inserts pass counters into a local cache. It supplies the exact same packed GPTQ candidate as Iterative-GPTQ, enables Clip-Optimize, and uses the paper's regularization schedule and adaptive retry. The search stops when fewer than 10% of rows improve by more than the native tolerance. Clip-Optimize-EP, ILS and group reassignment are off.
 - [Solver timing](solvers.py) includes the shared GPTQ initialization once per method and all retries. Dense capture, checkpoint I/O, evaluation and the independent audit are excluded. Validation inside the optimizer is timed. Absolute timing can change with software, hardware and instrumentation.
 
+## Gemma scoring in preprint v2
+
+For Gemma 4 12B, the [runner](run.py) prepends the checkpoint's BOS token (ID 2) before each 512-token test window and drops its hidden state before scoring. This keeps the same 511 losses per window, for text tokens 2 through 512. The input manifest and the test digest identify the original text without the prefix. Calibration and all four other checkpoints are unchanged.
+
+The [v2 measurements](../results/measurements.json) use the archived Gemma weights. The CUDA replay quantizes from scratch. To reproduce the earlier evaluation, use the [v1 code and measurements](https://github.com/bryanzhang/Iterative-GPTQ/tree/d01e28189095a3fd1bd73e6d50e6c66887279d0d) in a separate working tree.
+
 ## Reading the output
 
 The audit checks the number of projections, hashes of the shared candidate, stopping conditions, per-row acceptance counts, retry decisions and test losses. It writes `outputs/<tag>/summary.json`. The paired interval resamples 64 test windows 10,000 times after averaging paired differences over the three fixed seeds. It measures test-window uncertainty conditional on those seeds.
