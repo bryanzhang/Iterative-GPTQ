@@ -1,6 +1,7 @@
 """Small CPU regressions for the stored-state rule and the signed code range."""
 
 import unittest
+from unittest.mock import patch
 
 import torch
 
@@ -38,6 +39,45 @@ class TestRefinement(unittest.TestCase):
                 self.assertEqual(y.packed["proj.scales"].dtype, torch.float16)
                 if bits == 3:
                     self.assertGreater(len(y.tried), 10)
+
+    def test_gptq_only_and_scale_only(self):
+        for bits in (3, 4):
+            with self.subTest(bits=bits):
+                with patch("iterative_gptq.solver.refit", side_effect=AssertionError):
+                    base = quantize(self.w, bits=bits, inputs=self.x, max_rounds=0)
+                with patch("iterative_gptq.solver.signed_proposal", side_effect=AssertionError):
+                    fit_only = quantize(self.w, bits=bits, inputs=self.x, max_rounds=1)
+                self.assertEqual((base.tried, base.accepted, base.mean_attempts), ([], [], 0.0))
+                self.assertTrue(torch.equal(base.before, base.after))
+                self.assertTrue(torch.equal(base.after, fit_only.before))
+                for key, value in base.packed.items():
+                    self.assertTrue(torch.equal(value, base.initial[key]))
+                    self.assertTrue(torch.equal(value, fit_only.initial[key]))
+                    if key != "proj.scales":
+                        self.assertTrue(torch.equal(value, fit_only.packed[key]))
+                self.assertEqual(fit_only.tried, [len(self.w)])
+                self.assertEqual(fit_only.mean_attempts, 1)
+                self.assertGreater(fit_only.accepted[0], 0)
+                self.assertTrue((fit_only.after <= base.after).all())
+                self.assertLess(fit_only.after.mean(), base.after.mean())
+
+    def test_capped_prefix_and_early_stop(self):
+        complete = quantize(self.w, bits=3, inputs=self.x)
+        prev = complete.before
+        for limit in (1, 2, 5, len(complete.tried) + 1):
+            with self.subTest(limit=limit):
+                result = quantize(self.w, bits=3, inputs=self.x, max_rounds=limit)
+                self.assertEqual(result.tried, complete.tried[:limit])
+                self.assertEqual(result.accepted, complete.accepted[:limit])
+                self.assertTrue((result.after <= prev).all())
+                prev = result.after
+        for key, value in complete.packed.items():
+            self.assertTrue(torch.equal(value, result.packed[key]))
+
+    def test_invalid_round_limit(self):
+        for limit in (-1, False, True, 1.5, "2"):
+            with self.subTest(limit=limit), self.assertRaisesRegex(ValueError, "max_rounds"):
+                quantize(self.w, bits=4, inputs=self.x, max_rounds=limit)
 
     def test_negative_step_and_dead_column(self):
         codes = torch.tensor([[[1.0, 1.0], [0.0, 0.0]]])

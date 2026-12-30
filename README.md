@@ -39,12 +39,25 @@ The weight layout is `[out, in]`. Input features have shape `[tokens, in]`. The 
 
 The `initial` and `packed` dictionaries contain GPTQ v2 fields named `proj.qweight`, `proj.qzeros`, `proj.scales` and `proj.g_idx`. Signed scales require a compatible decoder. Verify the target kernel before deployment.
 
+### Limit refinement rounds
+
+Pass `max_rounds` to `quantize` to limit the number of attempts per output row after GPTQ initialization. The examples below use the same GPTQ settings.
+
+| `max_rounds` | Result |
+|---|---|
+| `0` | Return the original packed GPTQ solution and measure its calibration MSE. Both attempt lists are empty. |
+| `1` | Fit the group scales once with the original GPTQ codes fixed. Keep the GPTQ scales for any row that fails to improve. |
+| `5` | Allow the first scale fit and up to four joint code and scale updates. |
+| `None` (default) | Continue until every row has rejected a proposal. The reported benchmarks use this setting. |
+
+Every row stops on its first rejection even when a limit is set. When the last allowed attempt succeeds, the row keeps that improvement. The final entry of `result.accepted` can therefore be positive.
+
 ## How a row changes
 
 1. [Initialize](iterative_gptq/backend.py) once with GPTQModel. Keep its groups and zero points.
 2. [Fit all scales](iterative_gptq/fit.py) jointly at the initial codes. Retain cross-group terms. Test the stored scales against the initial solution.
 3. For each surviving row, propose new codes using the original dense weights and the last accepted grids. Refit the scales for the proposed codes.
-4. [Accept or stop](iterative_gptq/solver.py) using the whole row's stored reconstruction. Count both the first scale fit and the final rejected attempt. There is no iteration cap.
+4. [Accept or stop](iterative_gptq/solver.py) using the whole row's stored reconstruction. Count the first scale fit and every subsequent attempt, including a rejection. Stop at the optional round limit.
 
 For calibration inputs $X$, define $G=X^\top X/N$. A row with codes $c$ and scales $s$ decodes to $B(c)s$, where column $g$ of $B$ contains the codes in group $g$ and zeros elsewhere. The continuous refit solves
 
